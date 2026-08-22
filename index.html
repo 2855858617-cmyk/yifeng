@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东莞市一峰五金科技有限公司 | Dongguan Yifeng Hardware Technology Co., Ltd.</title>
+    <style>
+        /* --- 全局样式 --- */
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ================= 双语显示控制 ================= */
+        body.lang-en .zh { display: none !important; }
+        body.lang-zh .en { display: none !important; }
+
+        /* ================= 悬浮语言切换器 ================= */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #1e3a8a;
+            border-radius: 30px;
+            padding: 4px;
+            display: flex;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+        }
+        .lang-switcher button {
+            border: none;
+            background: none;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #1e3a8a;
+        }
+        .lang-switcher button.active {
+            background-color: #1e3a8a;
+            color: white;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+        }
+
+        /* ================= 视频背景头部 ================= */
+        header {
+            position: relative;
+            height: 320px; /* 设定头部高度 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* 裁剪溢出的视频 */
+            color: white;
+            text-align: center;
+            border-bottom: 5px solid #f97316;
+            background-color: #1e3a8a; /* 默认深蓝色底 */
+        }
+        
+        /* 背景视频定位 */
+        .header-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover; /* 保证视频铺满不变形 */
+            z-index: 1;
+        }
+
+        /* 科技蓝半透明遮罩层 */
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 58, 138, 0.75) 100%);
+            z-index: 2;
+        }
+
+        /* 头部文字内容层 */
+        .header-content {
+            position: relative;
+            z-index: 3; /* 保证文字在最上层 */
+            padding: 0 20px;
+        }
+        .header-content h1 {
+            font-size: 2.8rem;
+            margin: 0 0 15px 0;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); /* 加深投影 */
+            font-weight: bold;
+        }
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* 简介 */
+        .about-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 35px;
+            border-left: 6px solid #1e3a8a;
+        }
+        .about-section h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        /* ================= 一级导航样式 ================= */
+        .main-category-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .main-btn {
+            background-color: #e2e8f0;
+            color: #475569;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .main-btn:hover {
+            background-color: #cbd5e1;
+        }
+        .main-btn.active {
+            background-color: #1e3a8a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        /* ================= 二级导航样式（轮滑/滑板类专属） ================= */
+        .sub-category-wrapper {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            border: 1px solid #e2e8f0;
+            display: block;
+        }
+        .sub-title {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #64748b;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        .sub-category-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .sub-btn {
+            background-color: white;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sub-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .sub-btn.active {
+            background-color: #f97316;
+            color: white;
+            border-color: #f97316;
+            box-shadow: 0 3px 8px rgba(249, 115, 22, 0.2);
+        }
+
+        /* ================= 面板与内容控制 ================= */
+        .main-panel {
+            display: none;
+        }
+        .main-panel.active {
+            display: block;
+        }
+
+        .skate-sub-panel {
+            display: none;
+        }
+        .skate-sub-panel.active {
+            display: block;
+        }
+
+        /* 产品区域内的小分组标题 */
+        .group-title {
+            color: #0f172a;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 8px;
+            margin: 30px 0 20px 0;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 产品卡片网格 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e2e8f0;
+        }
+        
+        .img-placeholder-tip {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            background-color: #f1f5f9;
+            padding: 5px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-info h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+        .product-info p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin: 0 0 12px 0;
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+        .product-info .spec-tag {
+            font-size: 0.8rem;
+            background-color: #eff6ff;
+            color: #2563eb;
+            padding: 4px 8px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        /* 询价按钮 */
+        .btn-consult {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            margin-top: auto; /* 让按钮始终沉在底部 */
+        }
+        .btn-consult:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* ================= 高端三分类划分 & 镀钛样式 ================= */
+        .card-wrapper-rel {
+            position: relative;
+        }
+        .premium-subcategory-title {
+            font-size: 1.25rem;
+            color: #0f172a;
+            font-weight: bold;
+            margin: 35px 0 15px 0;
+            padding-left: 12px;
+            border-left: 5px solid #f97316;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-card.card-titanium {
+            border: 1px solid #fbbf24;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.05);
+        }
+        .product-card.card-titanium:hover {
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+            border-color: #f59e0b;
+        }
+        .product-card.card-titanium .spec-tag {
+            background-color: #fffbeb !important;
+            color: #d97706 !important;
+        }
+        .product-card.card-titanium .btn-consult {
+            background-color: #d97706 !important;
+        }
+        .product-card.card-titanium .btn-consult:hover {
+            background-color: #b45309 !important;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 5;
+        }
+        .badge-black {
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+        }
+        .badge-white {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        .badge-steel {
+            background-color: #64748b;
+            color: #ffffff;
+            border: 1px solid #475569;
+        }
+        .badge-process {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 5;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #1e3a8a;
+        }
+        footer h3 {
+            color: white;
+            margin-top: 0;
+        }
+        footer .contact-box {
+            display: inline-block;
+            text-align: left;
+            margin: 15px auto;
+            max-width: 500px;
+        }
+        footer p {
+            margin: 8px 0;
+        }
+        footer span {
+            color: #f97316;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="lang-zh">
+
+    <!-- ================= 语言切换按钮 ================= -->
+    <div class="lang-switcher">
+        <button id="btn-zh" class="active" onclick="toggleLang('zh')">中文</button>
+        <button id="btn-en" onclick="toggleLang('en')">EN</button>
+    </div>
+
+    <!-- ================= 头部栏（视频背景） ================= -->
+    <header>
+        <video id="topVideo" autoplay loop muted playsinline class="header-video">
+            <source src="top-banner-video.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频。
+        </video>
+        
+        <!-- 遮罩层 -->
+        <div class="header-overlay"></div>
+        
+        <!-- 头部文字 -->
+        <div class="header-content">
+            <h1 class="zh">东莞市一峰五金科技有限公司</h1>
+            <h1 class="en">Dongguan Yifeng Hardware Technology Co., Ltd.</h1>
+            <p class="zh">⚙️ 高精密轴承制造厂家 | 支持非标定制 · 批量生产 ⚙️</p>
+            <p class="en">⚙️ High-Precision Bearing Manufacturer | Custom Design & Mass Production ⚙️</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- 关于一峰 -->
+        <section class="about-section">
+            <h2 class="zh">公司简介</h2>
+            <h2 class="en">Company Profile</h2>
+            <p class="zh">东莞市一峰五金科技有限公司致力于制造高标准、长寿命的运动器材与工业级轴承。针对轮鞋、滑板、自行车、箱包、精密五金机械等行业提供差异化解决方案。我们 support 高精密陶瓷、抗冲击铬钢、防尘防水结构等多种材料与工艺的按需定制。欢迎各界商友来电咨询、看样洽谈！</p>
+            <p class="en">Dongguan Yifeng Hardware Technology Co., Ltd. is dedicated to manufacturing high-standard, long-life bearings for sports equipment and industrial machinery. We provide customized solutions for inline skates, skateboards, bicycles, luggage, and high-precision mechanical hardware. We support custom production with premium silicon nitride/zirconia ceramics, impact-resistant chrome steel, and waterproof structures. We warmly welcome clients worldwide to contact us for inquiry and sampling!</p>
+        </section>
+
+        <!-- 一级导航栏：主分类 -->
+        <div class="main-category-menu">
+            <button class="main-btn active" onclick="switchMain('skate-panel')">
+                <span class="zh">🛹 轮滑/滑板类轴承 (608系列)</span>
+                <span class="en">🛹 Skate & Skateboard Bearings (608)</span>
+            </button>
+            <button class="main-btn" onclick="switchMain('machinery-panel')">
+                <span class="zh">⚙️ 机械类轴承</span>
+                <span class="en">⚙️ Industrial Machinery Bearings</span>
+            </button>
+            <button class="main-btn" onclick="switchMain('bicycle-panel')">
+                <span class="zh">🚲 自行车类轴承</span>
+                <span class="en">🚲 Bicycle Bearings</span>
+            </button>
+            <button class="main-btn" onclick="switchMain('luggage-panel')">
+                <span class="zh">🧳 箱包类轴承</span>
+                <span class="en">🧳 Luggage & Suitcase Bearings</span>
+            </button>
+        </div>
+
+        <!-- 二级导航栏：轮滑/滑板类专属细分 -->
+        <div id="skate-sub-wrapper" class="sub-category-wrapper">
+            <div class="sub-title">
+                <span class="zh">── 请选择 608 轮滑/滑板轴承细分 ──</span>
+                <span class="en">── Select 608 Skate Bearing Subcategory ──</span>
+            </div>
+            <div class="sub-category-menu">
+                <button class="sub-btn active" onclick="switchSkateSub('skate-kids')">
+                    <span class="zh">👶 儿童/初学者款</span>
+                    <span class="en">👶 Kids & Beginners</span>
+                </button>
+                <button class="sub-btn" onclick="switchSkateSub('skate-adult')">
+                    <span class="zh">🧑 成人/街式滑板款</span>
+                    <span class="en">🧑 Adult & Street Skate</span>
+                </button>
+                <button class="sub-btn" onclick="switchSkateSub('skate-premium')">
+                    <span class="zh">💎 高端/发烧定制款</span>
+                    <span class="en">💎 Premium & Custom Racing</span>
+                </button>
+                <button class="sub-btn" onclick="switchSkateSub('skate-special')">
+                    <span class="zh">🛠️ 特殊/非标凸缘款</span>
+                    <span class="en">🛠️ Special & Flanged</span>
+                </button>
+                <button class="sub-btn" onclick="switchSkateSub('skate-ceramic')">
+                    <span class="zh">🔮 极限全陶瓷款</span>
+                    <span class="en">🔮 Ultimate Full Ceramic</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ======================= 一级分类 1: 轮滑 / 滑板类 ======================= -->
+        <div id="skate-panel" class="main-panel active">
+
+            <!-- 1.1 儿童类轴承 -->
+            <div id="skate-kids" class="skate-sub-panel active">
+                <div class="group-title">
+                    <span class="zh">🧒 儿童轮滑/滑板入门级轴承</span>
+                    <span class="en">🧒 Kids & Entry-Level Skate Bearings</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-kids-stamp.jpg</div>
+                        <img src="skate-kids-stamp.jpg" alt="儿童铁皮冲压轴承">
+                        <div class="product-info">
+                            <h4 class="zh">儿童/入门级 - 铁皮冲压轴承</h4>
+                            <h4 class="en">Kids / Entry-Level - Pressed Steel Bearing</h4>
+                            <p class="zh">专为儿童轮滑鞋、滑板车设计，采用经济型铁皮冲压防尘盖。转速温和安全，结构稳固耐摔，是玩具及入门级装备极高性价比之选。</p>
+                            <p class="en">Designed for kids' inline skates and scooters, featuring economic pressed steel shields. Provides a safe and controlled speed, robust structural resistance, and outstanding cost-efficiency for starter gear.</p>
+                            <div class="spec-tag">
+                                <span class="zh">尺寸：608-ZZ (8×22×7 mm)</span>
+                                <span class="en">Size: 608-ZZ (8×22×7 mm)</span>
+                            </div>
+                            <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                                <span class="zh">特点：安全转速 / 环保抗撞击</span>
+                                <span class="en">Features: Controlled Speed / Anti-Impact</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询规格</span>
+                                <span class="en">Inquire Specifications</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 成人/街式滑板款轴承 -->
+            <div id="skate-adult" class="skate-sub-panel">
+                
+                <!-- 碳钢子类 -->
+                <div class="group-title">
+                    <span class="zh">🔩 经典碳钢 608 系列 (高性价比刷街推荐)</span>
+                    <span class="en">🔩 Classic Carbon Steel 608 Series (Affordable Street Commuting)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-carbon-black.jpg</div>
+                        <img src="skate-adult-carbon-black.jpg" alt="碳钢黑盖轴承">
+                        <div class="product-info">
+                            <h4 class="zh">碳钢 - 黑盖 608 轴承</h4>
+                            <h4 class="en">Carbon Steel - Black Sealed 608</h4>
+                            <p class="zh">经济普及型。碳钢材质配黑色高弹性橡胶防尘盖，极佳的密闭防尘性能，适配日常街头刷街、轮滑休闲运动。</p>
+                            <p class="en">Economical & popular. Carbon steel structure paired with black elastic rubber seals (RS). Offers excellent sealing and dust protection, perfect for casual street rolling and leisure skating.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：608-RS (8×22×7 mm)</span>
+                                <span class="en">Model: 608-RS (8×22×7 mm)</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-carbon-white.jpg</div>
+                        <img src="skate-adult-carbon-white.jpg" alt="碳钢白盖轴承">
+                        <div class="product-info">
+                            <h4 class="zh">碳钢 - 白盖 608 轴承</h4>
+                            <h4 class="en">Carbon Steel - White Sealed 608</h4>
+                            <p class="zh">经典白色防尘胶盖，外观简约时尚。碳钢精密滚道结合优质润滑脂，运转顺畅持久，拆装清洗方便。</p>
+                            <p class="en">Classic minimal style with white rubber seals. Precision-ground carbon steel raceways paired with high-quality grease ensure smooth rotation and effortless maintenance.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：608-RS (8×22×7 mm)</span>
+                                <span class="en">Model: 608-RS (8×22×7 mm)</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-carbon-color.jpg</div>
+                        <img src="skate-adult-carbon-color.jpg" alt="碳钢彩盖轴承">
+                        <div class="product-info">
+                            <h4 class="zh">碳钢 - 彩色盖 608 轴承</h4>
+                            <h4 class="en">Carbon Steel - Colored Sealed 608</h4>
+                            <p class="zh">可按需定制红、蓝、绿、黄等炫彩胶盖。为滑板及滑板轮增添极其炫酷的视觉效果，备受时尚运动品牌青睐。</p>
+                            <p class="en">Custom rubber seals available in vibrant colors (red, blue, green, yellow). Delivers a striking visual effect for stylish skate wheels, favored by trending sports brands.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：608-RS (支持胶盖多色定制)</span>
+                                <span class="en">Model: 608-RS (Custom Color Seals)</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 铬钢子类 -->
+                <div class="group-title">
+                    <span class="zh">⚙️ 高强度铬钢 608 系列 (街式滑板/速滑高配)</span>
+                    <span class="en">⚙️ High-Strength Chrome Steel 608 Series (For Pro Street & Speed Skating)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-chrome-black.jpg</div>
+                        <img src="skate-adult-chrome-black.jpg" alt="铬钢黑盖轴承">
+                        <div class="product-info">
+                            <h4 class="zh">高强铬钢 - 黑盖 608 轴承</h4>
+                            <h4 class="en">Chrome Steel - Black Sealed 608</h4>
+                            <p class="zh">采用高纯度 Gcr15 轴承钢，硬度高耐撞击。专业应对滑板起跳落地（做招）时的巨大物理冲击。黑色 RS 胶盖防沙防水。</p>
+                            <p class="en">Manufactured from high-purity GCr15 chrome steel, providing supreme hardness and shock-resistance. Engineered to withstand heavy impacts from tricks and jumps. Waterproof and dustproof black RS seal.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：Gcr15 铬钢 608-RS</span>
+                                <span class="en">Model: GCr15 Chrome Steel 608-RS</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-chrome-white.jpg</div>
+                        <img src="skate-adult-chrome-white.jpg" alt="铬钢白盖轴承">
+                        <div class="product-info">
+                            <h4>高强铬钢 - 白盖 608 轴承</h4>
+                            <p class="zh">精研磨轴承钢滚道。超低运行阻力，高速续航极佳，极其适配公路速滑、平花绕桩以及专业滑板运动。</p>
+                            <p class="en">Fine-ground chrome steel raceways. Delivers ultra-low rolling resistance and exceptional speed retention, making it highly recommended for road racing, slalom, and competitive skateboarding.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：Gcr15 铬钢 608-RS</span>
+                                <span class="en">Model: GCr15 Chrome Steel 608-RS</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图：skate-adult-chrome-color.jpg</div>
+                        <img src="skate-adult-chrome-color.jpg" alt="铬钢彩盖轴承">
+                        <div class="product-info">
+                            <h4>高强铬钢 - 彩盖 608 轴承</h4>
+                            <p class="zh">将极致的高强度承载力与绚丽的外观融为一体。出色的高速空转和防尘结构，为中高端整车厂首选定制方案。</p>
+                            <p class="en">Combines ultimate high load capacity with colorful aesthetics. Exceptional high-speed freewheel and reliable dustproofing make it the premier choice for premium complete skateboard manufacturers.</p>
+                            <div class="spec-tag">
+                                <span class="zh">型号：Gcr15 铬钢 (多色盖定制)</span>
+                                <span class="en">Model: GCr15 Chrome Steel (Custom Color)</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">电话咨询</span>
+                                <span class="en">Contact Us</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 1.3 高端类轴承 -->
+            <div id="skate-premium" class="skate-sub-panel">
+                <div class="group-title">
+                    <span class="zh">💎 顶级高端定制 608 竞赛系列</span>
+                    <span class="en">💎 Pro-Grade Custom 608 Racing Series</span>
+                </div>
+
+                <!-- 1.3.1 纯正陶瓷系列 -->
+                <div class="premium-subcategory-title">
+                    <span class="zh">🔮 1. 精密陶瓷滚珠系列 (黑/白陶珠 + 精密本色钢圈)</span>
+                    <span class="en">🔮 1. Precision Ceramic Ball Series (Black/White Ceramic Balls + Polished Steel Rings)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card card-wrapper-rel">
+                        <div class="badge badge-black">
+                            <span class="zh">黑陶瓷滚珠</span>
+                            <span class="en">Si3N4 Black Ceramic</span>
+                        </div>
+                        <div class="img-placeholder-tip">准备放图：skate-premium-black-natural.jpg</div>
+                        <img src="skate-premium-black-natural.jpg" alt="黑陶瓷-金属本色">
+                        <div class="product-info">
+                            <h4>黑陶瓷滚珠 · 金属本色高精 608</h4>
+                            <p class="zh">内嵌高纯度氮化硅（Si3N4）黑陶瓷珠，摩擦系数极低。钢外套圈经防锈精抛打磨，完美耐受大冲击，专业街头板手及轮滑竞技玩家绝佳装备。</p>
+                            <p class="en">Embedded with high-purity silicon nitride (Si3N4) black ceramic balls, offering an incredibly low friction coefficient. Polished, rust-resistant steel rings withstand massive impacts. Elite choice for aggressive street and speed skaters.</p>
+                            <div class="spec-tag">
+                                <span class="zh">配置：氮化硅黑陶珠 / 608 尺寸 / 零阻力</span>
+                                <span class="en">Specs: Si3N4 Balls / 608 / Zero Drag</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">规格定制咨询</span>
+                                <span class="en">Custom Inquiries</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card card-wrapper-rel">
+                        <div class="badge badge-white">
+                            <span class="zh">白陶瓷滚珠</span>
+                            <span class="en">ZrO2 White Ceramic</span>
+                        </div>
+                        <div class="img-placeholder-tip">准备放图：skate-premium-white-natural.jpg</div>
+                        <img src="skate-premium-white-natural.jpg" alt="白陶瓷-金属本色">
+                        <div class="product-info">
+                            <h4>白陶瓷滚珠 · 金属本色精密 608</h4>
+                            <p class="zh">自润滑高硬度氧化锆（ZrO2）白陶瓷珠。噪声极低，高速空转滑行极其持久，提供近乎零摩擦的丝滑快感，是速降 and 刷街的大热高性价比选择。</p>
+                            <p class="en">Featuring self-lubricating, high-hardness zirconia (ZrO2) white ceramic balls. Exceptionally quiet operation, incredibly long freewheeling duration, delivering near-frictionless gliding for downhill and longboarding.</p>
+                            <div class="spec-tag">
+                                <span class="zh">配置：氧化锆白陶珠 / 608 尺寸 / 极致空转</span>
+                                <span class="en">Specs: ZrO2 Balls / 608 / Long Freewheel</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">规格定制咨询</span>
+                                <span class="en">Custom Inquiries</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3.2 独立镀钛系列 -->
+                <div class="premium-subcategory-title" style="margin-top: 45px;">
+                    <span class="zh">✨ 2. 高耐磨镀钛轴承系列 (高硬铬钢珠 + 真空镀钛防腐套圈)</span>
+                    <span class="en">✨ 2. Titanium Plated Wear-Resistant Series (Chrome Steel Balls + Vacuum Titanium Rings)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card card-titanium card-wrapper-rel">
+                        <div class="badge badge-steel">
+                            <span class="zh">高硬铬钢珠</span>
+                            <span class="en">Chrome Steel Balls</span>
+                        </div>
+                        <div class="badge-process">
+                            <span class="zh">黄金镀钛</span>
+                            <span class="en">Gold Titanium</span>
+                        </div>
+                        <div class="img-placeholder-tip">准备放图 : skate-premium-steel-gold.jpg</div>
+                        <img src="skate-premium-steel-gold.jpg" alt="铬钢黄金镀钛轴承">
+                        <div class="product-info">
+                            <h4>高强铬钢 · 奢华黄金镀钛 608 轴承</h4>
+                            <p class="zh">外圈和内圈采用先进的真空溅射钛合金涂层，呈现耀眼黄金光泽。大幅增加金属表面硬度，耐大扭矩，防酸碱，户外雨水骑行极不易生锈。</p>
+                            <p class="en">Inner and outer rings are treated with advanced vacuum-sputtered titanium coating, presenting a stunning golden finish. Vastly enhances surface hardness, torque resistance, and corrosion defense against wet weather.</p>
+                            <div class="spec-tag">
+                                <span class="zh">工艺：真空黄金镀钛 / 抗磨防腐防雨</span>
+                                <span class="en">Process: Vacuum Gold Plated / Anti-Corrosive</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">规格定制咨询</span>
+                                <span class="en">Custom Inquiries</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card card-titanium card-wrapper-rel">
+                        <div class="badge badge-steel">
+                            <span class="zh">高硬铬钢珠</span>
+                            <span class="en">Chrome Steel Balls</span>
+                        </div>
+                        <div class="badge-process" style="background: linear-gradient(135deg, #a855f7, #3b82f6); color: white;">
+                            <span class="zh">炫彩镀钛</span>
+                            <span class="en">Rainbow Titanium</span>
+                        </div>
+                        <div class="img-placeholder-tip">准备放图 : skate-premium-steel-rainbow.jpg</div>
+                        <img src="skate-premium-steel-rainbow.jpg" alt="铬钢炫彩镀钛轴承">
+                        <div class="product-info">
+                            <h4>高强铬钢 · 炫彩迷幻镀钛 608 轴承</h4>
+                            <p class="zh">航天级幻彩覆层工艺，随不同光线折射迷人虹光。具备卓越的防刮抗磨损功能，个性张扬，主供高档滑板与轻奢轮滑品牌整套包装线。</p>
+                            <p class="en">Aerospace-grade rainbow coating technique reflects beautiful spectra under varying light. Offers superb scratch resistance and a highly customized look. Highly preferred by boutique skate brands.</p>
+                            <div class="spec-tag">
+                                <span class="zh">工艺：真空梦幻彩钛 / 极致个性视觉</span>
+                                <span class="en">Process: Vacuum Rainbow Plated / Radical Visual</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">规格定制咨询</span>
+                                <span class="en">Custom Inquiries</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3.3 陶瓷镀钛结合系列 -->
+                <div class="premium-subcategory-title" style="margin-top: 45px;">
+                    <span class="zh">👑 3. 至尊陶瓷与镀钛结合系列 (顶级陶瓷珠 + 真空镀钛套圈)</span>
+                    <span class="en">👑 3. Ultimate Ceramic & Titanium Hybrid Series (Ceramic Balls + Titanium Rings)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card card-titanium card-wrapper-rel" style="border-color: #f59e0b;">
+                        <div class="badge badge-black" style="background: linear-gradient(135deg, #0f172a 30%, #ffffff 100%); color: #000; border: 1px solid #cbd5e1;">
+                            <span class="zh">黑/白陶瓷可选</span>
+                            <span class="en">Si3N4 / ZrO2 Optional</span>
+                        </div>
+                        <div class="badge-process" style="background: linear-gradient(135deg, #fbbf24, #ec4899); color: white; padding: 4px 10px;">
+                            <span class="zh">旗舰高定制版</span>
+                            <span class="en">Flagship Custom</span>
+                        </div>
+                        <div class="img-placeholder-tip">准备放图 : skate-premium-ceramic-titanium.jpg</div>
+                        <img src="skate-premium-ceramic-titanium.jpg" alt="至尊陶瓷镀钛结合轴承">
+                        <div class="product-info">
+                            <h4>至尊陶瓷滚珠 · 镀钛防腐 608 旗舰</h4>
+                            <p class="zh">一峰五金科技工艺代表作！结合顶级陶瓷珠（黑陶氮化硅 / 白陶氧化锆）与真空钛防护涂层套圈。无阻自润滑与极高硬度外壳兼顾，抗物理冲击，是滑板、速滑选手在各类恶劣环境下比赛的王牌选择。</p>
+                            <p class="en">The ultimate masterpiece of Yifeng Hardware! Combines top-grade ceramic balls (Si3N4 or ZrO2) with vacuum titanium protective rings. Features friction-free self-lubrication combined with extreme shell hardness. The finest choice for pro riders facing harsh racing environments.</p>
+                            <div class="spec-tag">
+                                <span class="zh">配置：高精密陶瓷滚珠 + 真空黄金/炫彩镀钛套圈</span>
+                                <span class="en">Specs: Premium Ceramic Balls + Vacuum Gold/Rainbow Titanium Rings</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">尊享高定咨询</span>
+                                <span class="en">Premium Inquiries</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 1.4 特殊类及非标凸出 -->
+            <div id="skate-special" class="skate-sub-panel">
+                <div class="group-title">
+                    <span class="zh">🛠️ 非标/带台阶凸缘 608 轴承</span>
+                    <span class="en">🛠️ Non-Standard Flanged 608 Bearings</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图 : skate-special-flanged.jpg</div>
+                        <img src="skate-special-flanged.jpg" alt="非标凸出外圈轴承">
+                        <div class="product-info">
+                            <h4>非标凸出外圈 608 轴承 (带法兰/凸缘)</h4>
+                            <p class="zh">专为某些特定滑板轮架、越野轮鞋、或特定工业机械传动定位定制。外圈附带凸起卡位设计，无需额外卡簧或外定位垫圈，即可快速卡死定位。</p>
+                            <p class="en">Specially engineered for dedicated skate trucks, off-road rollers, or industrial transmissions. Built-in outer ring flange allows secure mounting without additional snap rings or locating washers.</p>
+                            <div class="spec-tag">
+                                <span class="zh">特点：外圈阶梯凸出 / 规格均支持非标开模</span>
+                                <span class="en">Features: Outer Ring Flange / Supports Custom Molding</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">非标开模洽谈</span>
+                                <span class="en">Custom Mold Inquiry</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.5 全陶类轴承 -->
+            <div id="skate-ceramic" class="skate-sub-panel">
+                <div class="group-title">
+                    <span class="zh">🔮 全陶瓷发烧级 608 轴承 (完全免油)</span>
+                    <span class="en">🔮 Extreme Full Ceramic 608 Bearings (Lube-Free)</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="img-placeholder-tip">准备放图 : skate-full-ceramic.jpg</div>
+                        <img src="skate-full-ceramic.jpg" alt="全陶瓷轴承">
+                        <div class="product-info">
+                            <h4>全陶瓷绝缘/自润滑 608 轴承</h4>
+                            <p class="zh">内外环、滚珠及保持架均采用顶级陶瓷复合工艺制造。100%不怕水、不生锈，无需加任何润滑油，超轻自重，是极致空转和追求物理极限的玩家首选。</p>
+                            <p class="en">Inner/outer rings, balls, and retainer are all constructed from advanced ceramic materials. 100% waterproof, rustproof, and completely lubricant-free. Offers ultra-lightweight and unmatched speed for purists.</p>
+                            <div class="spec-tag">
+                                <span class="zh">配置：氧化锆ZrO2/氮化硅Si3N4全瓷材料</span>
+                                <span class="en">Specs: ZrO2 / Si3N4 Full Ceramic Material</span>
+                            </div>
+                            <button class="btn-consult" onclick="callUs()">
+                                <span class="zh">规格定制报价</span>
+                                <span class="en">Get Custom Quote</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ======================= 一级分类 2: 机械类 (高精密工业级) ======================= -->
+        <div id="machinery-panel" class="main-panel">
+            <h2 class="group-title">
+                <span class="zh">⚙️ 五金工业/精密机械类轴承</span>
+                <span class="en">⚙️ Precision Industrial Machinery Bearings</span>
+            </h2>
+            <p class="zh" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>厂家实力：</strong>一峰五金拥有高精密全自动研磨生产线，专业制造各种微型精密轴承及中小型静音级（EMQ）电机轴承。可完美适应高速、耐磨、耐腐蚀等高标准严苛工况。
+            </p>
+            <p class="en" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>Manufacturing Strength:</strong> Yifeng Hardware operates high-precision automated grinding production lines, specializing in manufacturing high-precision micro bearings and silent (EMQ grade) motor bearings. Engineered for high-speed, wear-resistant, and corrosion-resistant industrial demands.
+            </p>
+
+            <!-- 2.1 明星板块：中小型高精密深沟球轴承 -->
+            <div class="group-title" style="font-size: 1.25rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 5px;">
+                <span class="zh">🌟 1. 中小型高精密深沟球轴承系列 (6200系列)</span>
+                <span class="en">🌟 1. Medium & Small Precision Deep Groove Ball Bearings (6200 Series)</span>
+            </div>
+            <div class="product-grid" style="margin-bottom: 40px;">
+                
+                <!-- 核心产品1：6202RS -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-6202rs.jpg</div>
+                    <img src="machinery-6202rs.jpg" alt="一峰五金 6202RS 高精密轴承">
+                    <div class="product-info">
+                        <h4>中小型精密电机轴承 6202RS</h4>
+                        <p class="zh">一峰五金主打经典型号。双面高弹橡胶防尘盖（RS）设计，油脂密闭寿命极长。主供高端电机整机、工业减速机、精密泵机等，静音效果卓越。</p>
+                        <p class="en">Yifeng's flagship model. Double-sided high-elasticity rubber seals (RS) ensure extremely long grease retention. Commonly supplied to premium electric motors, gearboxes, and precision pumps with supreme noise suppression.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6202RS (内15 * 外35 * 厚11 mm)</span>
+                            <span class="en">Model: 6202RS (ID: 15 * OD: 35 * W: 11 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">特点：静音级(EMQ) / 极低发热</span>
+                            <span class="en">Features: EMQ Silent Grade / Low Temperature Rise</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">批量看样咨询</span>
+                            <span class="en">Inquire Bulk Samples</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 核心产品2：6203RS -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-6203rs.jpg</div>
+                    <img src="machinery-6203rs.jpg" alt="一峰五金 6203RS 高精密轴承">
+                    <div class="product-info">
+                        <h4>中小型精密电机轴承 6203RS</h4>
+                        <p class="zh">高负荷中小型深沟球明星产品。加厚外圈，高强度内钢圈配双面密封RS黑色盖。抗冲击性与转速表现极佳，是精密马达及风扇设备升级之选。</p>
+                        <p class="en">Heavy-duty star product. Built with thickened outer rings, high-tensile steel core, and black RS rubber seals. Exhibits superb load capacity and speed performance, excellent for high-demand electric fans and motors.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6203RS (内17 * 外40 * 厚12 mm)</span>
+                            <span class="en">Model: 6203RS (ID: 17 * OD: 40 * W: 12 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">特点：高承载硬度 / Z3V3级静音</span>
+                            <span class="en">Features: High Rigidity / Quiet Level Z3V3</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">批量看样咨询</span>
+                            <span class="en">Inquire Bulk Samples</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 2.2 明星板块：真正的微型高精密轴承 (九款展示) -->
+            <div class="group-title" style="font-size: 1.25rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 5px;">
+                <span class="zh">🔬 2. 高尖端精密微型轴承系列</span>
+                <span class="en">🔬 2. High-End Precision Micro Bearing Series</span>
+            </div>
+            <div class="product-grid" style="margin-bottom: 40px;">
+                
+                <!-- 1. 695ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-695zz.jpg</div>
+                    <img src="machinery-695zz.jpg" alt="微型精密轴承 695ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 695ZZ</h4>
+                        <p class="zh">适用于微型电机、散热风扇。高精度低摩擦设计，在超高转速运转中保持极致静音与低振动，极大提升应用设备的运行寿命。</p>
+                        <p class="en">Perfectly engineered for micro motors and miniature cooling fans. Offers low friction at high spin rates, effectively reducing noise, vibration, and component wear.</p>
+                        <div class="spec-tag">型号：695ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：6~12 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 6~12 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. MR104ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr104zz.jpg</div>
+                    <img src="machinery-mr104zz.jpg" alt="微型精密轴承 MR104ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 MR104ZZ</h4>
+                        <p class="zh">专为微型精密仪器与医疗设备设计。体积极其紧凑，精密滚道研磨确保微米级精度，转动阻力极低。</p>
+                        <p class="en">Specially created for micro precision instruments and medical equipment. Possesses an ultra-compact structure with sub-micron raceway precision for smooth radial rotation.</p>
+                        <div class="spec-tag">型号：MR104ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：7~12 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 7~12 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. MR148ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr148zz.jpg</div>
+                    <img src="machinery-mr148zz.jpg" alt="微型精密轴承 MR148ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 MR148ZZ</h4>
+                        <p class="zh">适配于航模、无人机无刷电机。在高转速下发热极低，摩擦系数小，能够有效降低功耗并提高续航。</p>
+                        <p class="en">Highly compatible with UAV and brushless motors in RC toys. Reduces heat generation during continuous high RPM, optimizing power consumption and flight time.</p>
+                        <div class="spec-tag">型号：MR148ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：8~13 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 8~13 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. MR128ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr128zz.jpg</div>
+                    <img src="machinery-mr128zz.jpg" alt="微型精密轴承 MR128ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 MR128ZZ</h4>
+                        <p class="zh">高静音运行设计的代表作。精密防尘铁盖密闭，防止微小颗粒侵入，提供丝滑般的顺畅转动表现。</p>
+                        <p class="en">A masterpiece designed for ultra-silent operations. Shielded by dual-metal dust covers, preventing particles from entering the raceway, ensuring seamless rotation.</p>
+                        <div class="spec-tag">型号：MR128ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：6~11 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 6~11 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. 685ZZ (大游隙) -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-685zz.jpg</div>
+                    <img src="machinery-685zz.jpg" alt="微型精密轴承 685ZZ (大游隙)">
+                    <div class="product-info">
+                        <h4>微型轴承 685ZZ (大游隙)</h4>
+                        <p class="zh">针对高温工作环境或强热膨胀场合开发。15~20μm 的宽裕大游隙设计，能完美补偿由于发热导致的尺寸形变，避免轴承发生卡死。</p>
+                        <p class="en">Developed for extreme working temperatures or thermal expansion settings. The generous 15~20μm radial clearance compensates for heat expansion, preventing mechanical locking.</p>
+                        <div class="spec-tag">型号：685ZZ (大游隙)</div>
+                        <div class="spec-tag" style="background-color: #fff7ed; color: #ea580c;">
+                            <span class="zh">游隙值：15~20 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 15~20 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. MR115ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr115zz.jpg</div>
+                    <img src="machinery-mr115zz.jpg" alt="微型精密轴承 MR115ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 MR115ZZ</h4>
+                        <p class="zh">超静音无感运转。游隙极紧凑（5~10μm），定位精度高。在智能家居设备、3D打印机零部件中深受信赖。</p>
+                        <p class="en">Silent running behavior. Ultra-tight clearance (5~10μm) provides precise mechanical positioning. Extensively applied in smart home gadgets and 3D printer heads.</p>
+                        <div class="spec-tag">型号：MR115ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：5~10 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 5~10 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. MR106ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr106zz.jpg</div>
+                    <img src="machinery-mr106zz.jpg" alt="微型精密轴承 MR106ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 MR106ZZ</h4>
+                        <p class="zh">专为高速高负荷持久运转开发，卓越的内部热传导能力，可大幅降低由于长期转动产生的内部温升。</p>
+                        <p class="en">Crafted for long-lasting high-speed rotation and high radial stress. The efficient thermal conduction reduces heat accumulation inside the raceways.</p>
+                        <div class="spec-tag">型号：MR106ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：8~13 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 8~13 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. MR148-2RS -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-mr148-2rs.jpg</div>
+                    <img src="machinery-mr148-2rs.jpg" alt="微型密封轴承 MR148-2RS">
+                    <div class="product-info">
+                        <h4>高密封微型轴承 MR148-2RS</h4>
+                        <p class="zh">加装双面优质高弹性橡胶防尘密封盖。防尘防水、防潮性能极佳，彻底杜绝外部污垢及油脂泄露，在复杂灰尘环境下具有极长的服务周期。</p>
+                        <p class="en">Fitted with double-sided high-elasticity rubber seals (2RS). Delivers superior protection against dust, water, and humidity, preventing grease leaks and extending lifetime in dusty conditions.</p>
+                        <div class="spec-tag">型号：MR148-2RS</div>
+                        <div class="spec-tag" style="background-color: #eff6ff; color: #2563eb;">
+                            <span class="zh">游隙值：7~12 | 精度等级：Z3</span>
+                            <span class="en">Clearance: 7~12 | Noise Level: Z3</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 9. 693ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：machinery-693zz.jpg</div>
+                    <img src="machinery-693zz.jpg" alt="微型精密轴承 693ZZ">
+                    <div class="product-info">
+                        <h4>高精密微型轴承 693ZZ</h4>
+                        <p class="zh">极微小深沟球代表作。超精细加工工艺打造低阻力滚道，配合高级专用低噪油脂，平顺如丝。多用于无刷风扇与高精仪器。</p>
+                        <p class="en">The classic representation of subminiature deep groove ball bearings. Features high-standard precision processing, minimal rotation resistance, paired with premium low-noise grease.</p>
+                        <div class="spec-tag">型号：693ZZ</div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">游隙值：5~10 | 精度等级：Z4</span>
+                            <span class="en">Clearance: 5~10 | Noise Level: Z4</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">规格定制咨询</span>
+                            <span class="en">Inquiry Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ======================= 一级分类 3: 自行车类 ===================== -->
+        <div id="bicycle-panel" class="main-panel">
+            
+            <!-- 4.1 车头碗轴承独立展示（4款） -->
+            <h2 class="group-title">
+                <span class="zh">🚲 自行车车头碗/碗组轴承系列 (核心4款)</span>
+                <span class="en">🚲 Bicycle Headset Bearings (4 Core Models)</span>
+            </h2>
+            <div class="product-grid" style="margin-bottom: 40px;">
+                
+                <!-- 碗组1：30.15*41.8*7 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-headset-3015-418-7.jpg</div>
+                    <img src="bike-headset-3015-418-7.jpg" alt="碗组轴承 30.15*41.8*7">
+                    <div class="product-info">
+                        <h4>车头碗轴承 30.15×41.8×7</h4>
+                        <p class="zh">角接触结构（ACB），专为公路及山地车碗组精密转向设计。内角45°，外角45°，搭配经典红色双面防尘橡胶密封圈，手感顺滑，有效防泥沙。</p>
+                        <p class="en">Angular Contact Bearing (ACB), designed for road and mountain bike headsets. 45° inner angle and 45° outer angle, coupled with classic red rubber seals. Smooth feel with reliable mud protection.</p>
+                        <div class="spec-tag">
+                            <span class="zh">尺寸：30.15*41.8*7 mm / 双面红盖</span>
+                            <span class="en">Size: 30.15*41.8*7 mm / Double Red Seals</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fef2f2; color: #dc2626;">
+                            <span class="zh">角度：内角45° / 外角45°</span>
+                            <span class="en">Angle: 45° Inner / 45° Outer</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询报价</span>
+                            <span class="en">Get Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 碗组2：30.15*41.8*6.5 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-headset-3015-418-65.jpg</div>
+                    <img src="bike-headset-3015-418-65.jpg" alt="碗组轴承 30.15*41.8*6.5">
+                    <div class="product-info">
+                        <h4>车头碗轴承 30.15×41.8×6.5</h4>
+                        <p class="zh">高度6.5mm轻量化超薄设计，碗组精密角接触。内角45°，外角45°，搭配亮眼橙色高弹橡胶密封盖。转向阻力极低，操作轻盈灵敏。</p>
+                        <p class="en">Lightweight, ultra-thin 6.5mm height design, featuring angular contact structure. 45° inner / 45° outer angle, fitted with orange rubber seals. Extremely low steering resistance.</p>
+                        <div class="spec-tag">
+                            <span class="zh">尺寸：30.15*41.8*6.5 mm / 双面橙盖</span>
+                            <span class="en">Size: 30.15*41.8*6.5 mm / Double Orange Seals</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fff7ed; color: #ea580c;">
+                            <span class="zh">角度：外角45° / 内角45°</span>
+                            <span class="en">Angle: 45° Inner / 45° Outer</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询报价</span>
+                            <span class="en">Get Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 碗组3：30.15*41*6.5 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-headset-3015-41-65.jpg</div>
+                    <img src="bike-headset-3015-41-65.jpg" alt="碗组轴承 30.15*41*6.5">
+                    <div class="product-info">
+                        <h4>车头碗轴承 30.15×41×6.5</h4>
+                        <p class="zh">外径41mm经典小口径高精密角接触轴承。内角45°，外角45°，搭配蓝色优质密封盖。抗冲击性强，越野骑行不易松动异响。</p>
+                        <p class="en">Classic small 41mm outer diameter headset angular contact bearing. 45° inner / 45° outer angles, equipped with durable blue rubber seals. Superb impact resistance for off-road trails.</p>
+                        <div class="spec-tag">
+                            <span class="zh">尺寸：30.15*41*6.5 mm / 双面蓝盖</span>
+                            <span class="en">Size: 30.15*41*6.5 mm / Double Blue Seals</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #eff6ff; color: #2563eb;">
+                            <span class="zh">角度：内角45° / 外角45°</span>
+                            <span class="en">Angle: 45° Inner / 45° Outer</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询报价</span>
+                            <span class="en">Get Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 碗组4：30.5*41.8*8 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-headset-305-418-8.jpg</div>
+                    <img src="bike-headset-305-418-8.jpg" alt="碗组轴承 30.5*41.8*8">
+                    <div class="product-info">
+                        <h4>车头碗轴承 30.5×41.8×8</h4>
+                        <p class="zh">加厚型 8mm 强载重角接触轴承。内径30.5mm，内角45°，外角45°，红色胶盖。专为重载或越野速降整车碗组设计，抗冲击硬度极高。</p>
+                        <p class="en">Thickened 8mm heavy-duty angular contact bearing. 30.5mm ID, 45° inner / 45° outer angles, paired with double red seals. Engineered for gravity and downhill bikes under extreme stress.</p>
+                        <div class="spec-tag">
+                            <span class="zh">尺寸：30.5*41.8*8 mm / 双面红盖</span>
+                            <span class="en">Size: 30.5*41.8*8 mm / Double Red Seals</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fef2f2; color: #dc2626;">
+                            <span class="zh">角度：内角45° / 外角45°</span>
+                            <span class="en">Angle: 45° Inner / 45° Outer</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询报价</span>
+                            <span class="en">Get Quote</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4.2 精密花鼓轴承独立展示（4款） -->
+            <h2 class="group-title">
+                <span class="zh">🚲 自行车精密花鼓轴承系列 (核心4款)</span>
+                <span class="en">🚲 Bicycle Precision Hub Bearings (4 Core Models)</span>
+            </h2>
+            <div class="product-grid" style="margin-bottom: 40px;">
+                
+                <!-- 花鼓1：6800ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-hub-6800.jpg</div>
+                    <img src="bike-hub-6800.jpg" alt="花鼓轴承 6800ZZ">
+                    <div class="product-info">
+                        <h4>精密花鼓轴承 6800ZZ</h4>
+                        <p class="zh">超薄超轻量化花鼓首选。5mm厚度，采用双面金属防尘盖（ZZ），旋转阻力极低。可最大程度减轻整轮重量，专为竞速公路车前花鼓及超轻爬坡轮组打造。</p>
+                        <p class="en">Premier choice for ultra-thin, lightweight bicycle hubs. 5mm thickness with double-sided metal shields (ZZ), minimizing rotational resistance. Best for road race front hubs and climbing wheelsets.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6800ZZ (10×19×5 mm)</span>
+                            <span class="en">Model: 6800ZZ (10×19×5 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">密封：双面铁盖 (ZZ) / 极低摩擦阻力</span>
+                            <span class="en">Seals: Metal Shielded (ZZ) / Ultra-Low Drag</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 花鼓2：6900Z -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图 : bike-hub-6900.jpg</div>
+                    <img src="bike-hub-6900.jpg" alt="花鼓轴承 6900Z">
+                    <div class="product-info">
+                        <h4>精密花鼓轴承 6900Z</h4>
+                        <p class="zh">山地车与公路车通用经典型号。高润滑、防尘金属盖（Z）设计，在极佳的空转续航与防尘性能之间达到完美平衡，轴承钢运转极为顺畅持久。</p>
+                        <p class="en">Classic versatile model for MTB and road hubs. Single-sided metal shield (Z) with premium lubrication, delivering the perfect balance of freewheeling duration and dustproofing.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6900Z (10×22×6 mm)</span>
+                            <span class="en">Model: 6900Z (10×22×6 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">密封：防尘金属盖 (Z) / 空转持久</span>
+                            <span class="en">Seals: Metal Shielded (Z) / High Speed Retention</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 花鼓3：6000ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-hub-6000.jpg</div>
+                    <img src="bike-hub-6000.jpg" alt="花鼓轴承 6000ZZ">
+                    <div class="product-info">
+                        <h4>精密花鼓轴承 6000ZZ</h4>
+                        <p class="zh">大钢球高负荷后轮花鼓。配有大尺寸高硬度钢球，双面金属防尘盖（ZZ）提供稳定保护。静负荷载重能力极强，极适合高强度山地林道与重载旅行车轴。</p>
+                        <p class="en">Equipped with large, high-hardness steel balls for maximum rear hub load capacity. Double metal shields (ZZ) provide robust protection. Suited for aggressive MTB trail riding and heavy-duty touring.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6000ZZ (10×26×8 mm)</span>
+                            <span class="en">Model: 6000ZZ (10×26×8 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：双面铁盖 (ZZ) / 重载抗震</span>
+                            <span class="en">Seals: Metal Shielded (ZZ) / Heavy Duty & Shockproof</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 花鼓4：6001RS -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-hub-6001.jpg</div>
+                    <img src="bike-hub-6001.jpg" alt="花鼓轴承 6001RS">
+                    <div class="product-info">
+                        <h4>精密花鼓轴承 6001RS</h4>
+                        <p class="zh">大孔径后轴与塔基专用。12mm 内径，完美适配主流 12mm 桶轴（Thru-axle）结构。橡胶密封盖（RS）具有出色的防水防泥沙性能，长途骑行不发涩。</p>
+                        <p class="en">Specially designed for larger axle rear hubs and freehub bodies. 12mm inner diameter, perfectly matching modern 12mm thru-axle systems. Rubber seals (RS) keep mud and water completely out.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6001RS (12×28×8 mm)</span>
+                            <span class="en">Model: 6001RS (12×28×8 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：橡胶防尘盖 (RS) / 防水防尘</span>
+                            <span class="en">Seals: Rubber Sealed (RS) / Waterproof</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4.3 软尾车架转点轴承系列 (核心9款) -->
+            <h2 class="group-title">
+                <span class="zh">🚲 软尾避震车架转点轴承系列 (核心9款)</span>
+                <span class="en">🚲 Full-Suspension Mountain Bike Pivot Bearings (9 Core Models)</span>
+            </h2>
+            <p class="zh" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>产品提示：</strong>以下展示规格100%对应我司出厂实物盖印（ZZ铁盖 / Z单面铁盖 / RS胶盖）。精选高硬度铬钢制造，为自行车软尾转点提供极佳的极限抗冲击性，有效防止车架变形及异响。
+            </p>
+            <p class="en" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>Product Tip:</strong> The specifications listed below correspond 100% to our physical stamp marks (ZZ metal / Z single metal / RS rubber). Manufactured from high-grade chrome steel, providing exceptional shock resistance to eliminate frame play and annoying squeaks.
+            </p>
+            <div class="product-grid" style="margin-bottom: 40px;">
+                
+                <!-- 1. 688zz -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-688zz.jpg</div>
+                    <img src="bike-pivot-688zz.jpg" alt="车架转点轴承 688zz">
+                    <div class="product-info">
+                        <h4>车架转点轴承 688zz</h4>
+                        <p class="zh">后下叉端（Horst Link）或轴点极常见的微型高精密轴承。采用双面金属防尘盖（zz），尺寸精细紧凑，极轻量化设计，兼备出色的空转顺畅度。</p>
+                        <p class="en">Highly popular micro bearing for Horst Links and rear drop pivots. Double-sided metal shields (ZZ), compact dimensions, extremely lightweight, delivering seamless suspension response.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：688zz (8×16×5 mm)</span>
+                            <span class="en">Model: 688zz (8×16×5 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">密封：双面金属铁盖 (zz) / 顺畅低阻</span>
+                            <span class="en">Seals: Double Metal (ZZ) / Low Drag</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 689zz -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-689zz.jpg</div>
+                    <img src="bike-pivot-689zz.jpg" alt="车架转点轴承 689zz">
+                    <div class="product-info">
+                        <h4>车架转点轴承 689zz</h4>
+                        <p class="zh">适配特定几何设计的连杆微型高精密轴承。双面铁盖（zz）密闭保护，9mm内径配合高精度套圈，能显著改善尾部避震转点的动作灵敏度。</p>
+                        <p class="en">Micro precision bearing matching specialized pivot linkages. Shielded with double metal covers (ZZ), 9mm ID with high-accuracy rings, improving rear suspension sensitivity.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：689zz (9×17×5 mm)</span>
+                            <span class="en">Model: 689zz (9×17×5 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">密封：双面金属铁盖 (zz) / 动作灵敏</span>
+                            <span class="en">Seals: Double Metal (ZZ) / High Sensitivity</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 6800zz -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6800zz.jpg</div>
+                    <img src="bike-pivot-6800zz.jpg" alt="车架转点轴承 6800zz">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6800zz</h4>
+                        <p class="zh">常用于软尾车架后上叉与连杆交界处。超薄高精设计，双面铁盖（zz）防尘结构，提供极佳的侧向扭转刚性，有效防止应力损坏车身。</p>
+                        <p class="en">Frequently used at seatstay-to-rocker link pivots. Ultra-thin profile with double metal shields (ZZ), offering great lateral torsional stiffness to withstand frame stress.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6800zz (10×19×5 mm)</span>
+                            <span class="en">Model: 6800zz (10×19×5 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #f0fdf4; color: #16a34a;">
+                            <span class="zh">密封：双面金属铁盖 (zz) / 极低阻力</span>
+                            <span class="en">Seals: Double Metal (ZZ) / Minimal Friction</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. 698ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-698zz.jpg</div>
+                    <img src="bike-pivot-698zz.jpg" alt="车架转点轴承 698ZZ">
+                    <div class="product-info">
+                        <h4>车架转点轴承 698ZZ</h4>
+                        <p class="zh">加固型 19mm 外径转点轴承。采用厚套圈 and 双面铁盖（ZZ）抗磨结构。具有强大的负重抗冲击性能，长途高频颠簸下寿命极长。</p>
+                        <p class="en">Reinforced 19mm outer diameter pivot bearing. Built with thick raceways and double-shielded metal covers (ZZ). Exceptional durability under frequent high-frequency off-road vibrations.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：698ZZ (8×19×6 mm)</span>
+                            <span class="en">Model: 698ZZ (8×19×6 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #eff6ff; color: #2563eb;">
+                            <span class="zh">密封：双面金属铁盖 (ZZ) / 厚壁抗冲击</span>
+                            <span class="en">Seals: Double Metal (ZZ) / Thick Wall & Heavy Impact</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. 6900Z -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6900z.jpg</div>
+                    <img src="bike-pivot-6900z.jpg" alt="车架转点轴承 6900Z">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6900Z</h4>
+                        <p class="zh">经典车架连杆及三角架转点规格。采用单面防尘铁盖（Z）设计，自润滑顺畅，外圈加固，长效承受山地越野路况下的高频摆动负荷。</p>
+                        <p class="en">Standard specification for main linkages and triangle pivots. Single-sided metal shield (Z) delivers self-lubrication and low friction under high-frequency trail oscillatory loads.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6900Z (10×22×6 mm)</span>
+                            <span class="en">Model: 6900Z (10×22×6 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #eff6ff; color: #2563eb;">
+                            <span class="zh">密封：单面金属铁盖 (Z) / 顺畅低磨损</span>
+                            <span class="en">Seals: Single Metal (Z) / Smooth Oscillating</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. 6808ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6808zz.jpg</div>
+                    <img src="bike-pivot-6808zz.jpg" alt="车架转点轴承 6808ZZ">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6808ZZ</h4>
+                        <p class="zh">大孔径超薄型精密轴承。专为某些内走线整车车架大轴心转点、或一体式粗壮摇臂转点设计。双面金属铁盖（ZZ），受力面积大且均匀。</p>
+                        <p class="en">Large bore, ultra-thin precision bearing. Designed for internal routing frame large main pivots or robust integrated rocker arms. Double metal shields (ZZ) provide even load distribution.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6808ZZ (40×52×7 mm)</span>
+                            <span class="en">Model: 6808ZZ (40×52×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #eff6ff; color: #2563eb;">
+                            <span class="zh">密封：双面金属铁盖 (ZZ) / 大孔径超薄</span>
+                            <span class="en">Seals: Double Metal (ZZ) / Large Bore Thin Profile</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. 6902ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6902zz.jpg</div>
+                    <img src="bike-pivot-6902zz.jpg" alt="车架转点轴承 6902ZZ">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6902ZZ</h4>
+                        <p class="zh">大型速降车（DH）、林道车（Trail）主转点核心高规格轴承。双面高精铁盖（ZZ）密封，极高静态负荷耐受力，防止侧向摆动异响。</p>
+                        <p class="en">Core heavy-duty bearing for Downhill (DH) and aggressive Trail bike main pivots. Shielded by double high-precision metal plates (ZZ). Supreme load rating to prevent rear triangle play.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6902ZZ (15×28×7 mm)</span>
+                            <span class="en">Model: 6902ZZ (15×28×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：双面金属铁盖 (ZZ) / 主转点高承载</span>
+                            <span class="en">Seals: Double Metal (ZZ) / High Load Pivot</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. 6806RS -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6806rs.jpg</div>
+                    <img src="bike-pivot-6806rs.jpg" alt="车架转点轴承 6806RS">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6806RS</h4>
+                        <p class="zh">大型摇臂转点核心规格。内径达 30mm，采用黑色高紧密橡胶防尘盖（RS），具备顶级防水、防沙性能。适合高频泥地越野，阻绝外界杂质。</p>
+                        <p class="en">Core specification for oversized rocker linkages. 30mm bore with tight black rubber seals (RS), presenting elite sealing performance. Best for muddy trails and wet off-road environments.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6806RS (30×42×7 mm)</span>
+                            <span class="en">Model: 6806RS (30×42×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：橡胶防尘盖 (RS) / 强力防泥水</span>
+                            <span class="en">Seals: Rubber Sealed (RS) / Mud & Water Resistant</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 9. 6805ZZ -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：bike-pivot-6805zz.jpg</div>
+                    <img src="bike-pivot-6805zz.jpg" alt="车架转点轴承 6805ZZ">
+                    <div class="product-info">
+                        <h4>车架转点轴承 6805ZZ</h4>
+                        <p class="zh">专为受力最为复杂的五通上方下连杆主转点设计。双面精密铁盖（ZZ），抗扭距变形性能优越，完美化解大力踩踏及落地时的剪切应力。</p>
+                        <p class="en">Specially chosen for high-stress lower link pivots just above the BB shell. Double-sided steel shields (ZZ) provide exceptional torque-resistance against heavy pedaling forces.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6805ZZ (25×37×7 mm)</span>
+                            <span class="en">Model: 6805ZZ (25×37×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：双面金属铁盖 (ZZ) / 重型抗扭</span>
+                            <span class="en">Seals: Double Metal (ZZ) / Heavy-Duty Torque</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4.4 自行车中轴五通轴承系列 -->
+            <h2 class="group-title">
+                <span class="zh">🚲 自行车五通中轴轴承系列 (Bottom Bracket)</span>
+                <span class="en">🚲 Bicycle Bottom Bracket (BB) Bearings</span>
+            </h2>
+            <p class="zh" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>产品提示：</strong>中轴五通（BB）轴承承受整车最强踩踏动力与泥沙雨水侵袭。一峰精心提供以下两款中轴核心规格，完美匹配市面主流牙盘。
+            </p>
+            <p class="en" style="color: #64748b; font-size: 0.95rem; margin-top: -15px; margin-bottom: 25px; line-height: 1.5;">
+                💡 <strong>Product Tip:</strong> Bottom Bracket (BB) bearings withstand the highest load from pedaling while constantly exposed to water and mud. Yifeng offers these 2 crucial sizes, fully compatible with global standard cranksets.
+            </p>
+            <div class="product-grid">
+                
+                <!-- 1. 6806RS 中轴轴承 -->
+                <div class="product-card">
+                    <img src="bike-pivot-6806rs.jpg" alt="中轴轴承 6806RS">
+                    <div class="product-info">
+                        <h4>中轴五通轴承 6806RS</h4>
+                        <p class="zh">专为 BB30、PF30、BB386 等 30mm 粗轴心牙盘系统设计。采用双面高弹性黑色橡胶密封盖（RS），强效阻绝外部泥沙、雨水，在大力踩踏下仍能保持高顺畅度与极致静音。</p>
+                        <p class="en">Designed for BB30, PF30, BB386 30mm spindle cranksets. Utilizes double black rubber seals (RS) to securely block mud and water, guaranteeing silky smooth and completely silent pedaling under high loads.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6806RS (30×42×7 mm)</span>
+                            <span class="en">Model: 6806RS (30×42×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：双面橡胶盖 (RS) / 防泥水防沙</span>
+                            <span class="en">Seals: Double Rubber (RS) / Mud & Dust Protection</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">获取中轴方案</span>
+                            <span class="en">Get BB Solutions</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 6805ZZ 中轴轴承 -->
+                <div class="product-card">
+                    <img src="bike-pivot-6805zz.jpg" alt="中轴轴承 6805ZZ">
+                    <div class="product-info">
+                        <h4>中轴五通轴承 6805ZZ</h4>
+                        <p class="zh">常用于 Shimano (24mm轴心)、SRAM GXP 等经典规格中轴。双面精密金属铁盖（ZZ）密封防尘，高硬度轴承钢制造，踩踏刚性极佳，抗扭变形性能优越，彻底告别踩踏异响。</p>
+                        <p class="en">Perfect fit for Shimano (24mm spindle), SRAM GXP systems. Double high-precision metal shields (ZZ) prevent dust intrusion. Made from premium hardened bearing steel, providing excellent rigidity to eliminate creaks.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：6805ZZ (25×37×7 mm)</span>
+                            <span class="en">Model: 6805ZZ (25×37×7 mm)</span>
+                        </div>
+                        <div class="spec-tag" style="background-color: #fbfbfe; color: #2563eb;">
+                            <span class="zh">密封：双面铁盖 (ZZ) / 高抗扭高踩踏刚性</span>
+                            <span class="en">Seals: Double Metal (ZZ) / High Rigidity & Anti-Creak</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">获取中轴方案</span>
+                            <span class="en">Get BB Solutions</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ======================= 一级分类 4: 箱包类 ======================= -->
+        <div id="luggage-panel" class="main-panel">
+            <h2 class="group-title">
+                <span class="zh">🧳 旅行箱包万向轮轴承系列</span>
+                <span class="en">🧳 Luggage & Suitcase Caster Bearings</span>
+            </h2>
+            <div class="product-grid">
+                
+                <!-- 1. 607胶盖 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：luggage-607-rubber.jpg</div>
+                    <img src="luggage-607-rubber.jpg" alt="607胶盖静音轴承">
+                    <div class="product-info">
+                        <h4>607 胶盖静音轴承</h4>
+                        <p class="zh">高档旅行箱万向轮首选。采用高弹双面防尘橡胶密封盖，有效防止尘土、毛发、雨水侵入，超强静音，滑行平稳。</p>
+                        <p class="en">Ideal for high-end suitcase casters. Dual-sided elastic rubber seals prevent hair, dust, and water from entering. Delivers ultra-quiet and smooth rolling.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：607-2RS / 橡胶盖防尘 / 极致静音</span>
+                            <span class="en">Model: 607-2RS / Rubber Seals / Silent Grade</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 688铁盖 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：luggage-688-metal.jpg</div>
+                    <img src="luggage-688-metal.jpg" alt="688铁盖耐磨轴承">
+                    <div class="product-info">
+                        <h4>688 铁盖耐磨轴承</h4>
+                        <p class="zh">拉杆箱及轮滑配件常用规格。双面金属防尘盖（ZZ），结构设计紧凑，阻力低转速快，机械稳定性高，性价比极高。</p>
+                        <p class="en">A highly popular choice for suitcases and sliding rollers. Dual metal shields (ZZ), compact and durable structure, low resistance, high speed, and superb cost efficiency.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：688-ZZ / 铁盖防尘 / 低阻耐磨</span>
+                            <span class="en">Model: 688-ZZ / Metal Shields / High Durability</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 非标单凸 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：luggage-flanged.jpg</div>
+                    <img src="luggage-flanged.jpg" alt="非标单凸外圈轴承">
+                    <div class="product-info">
+                        <h4>非标单凸外圈轴承</h4>
+                        <p class="zh">针对特定轮架结构特殊定制，外圈单侧带有台阶凸缘（法兰）。无需额外装配定位垫圈，一体化卡紧，安装更牢固。</p>
+                        <p class="en">Specially customized for unique caster frames, featuring a flanged outer ring on one side. Securely locks in place without extra spacer washers, saving assembly time.</p>
+                        <div class="spec-tag">
+                            <span class="zh">工艺：非标单侧凸台 / 支持开模定制</span>
+                            <span class="en">Process: Flanged Outer Ring / Custom Molding</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">非标方案洽谈</span>
+                            <span class="en">Custom Solution Inquiry</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. 铬钢698 -->
+                <div class="product-card">
+                    <div class="img-placeholder-tip">准备放图：luggage-698-chrome.jpg</div>
+                    <img src="luggage-698-chrome.jpg" alt="铬钢698高承重轴承">
+                    <div class="product-info">
+                        <h4>698 铬钢高承重轴承</h4>
+                        <p class="zh">专为重载行李箱、越野箱包打造。采用优质 Gcr15 铬钢（轴承钢）制造，抗压能力强，高负荷推拉不易爆轴变形，安全耐用。</p>
+                        <p class="en">Engineered for heavy-duty travel cases and outdoor luggage. Made from GCr15 chrome steel, withstands high loads and drops without deformation. Safe and extremely robust.</p>
+                        <div class="spec-tag">
+                            <span class="zh">型号：698 / 高硬度铬钢 / 重载抗冲击</span>
+                            <span class="en">Model: 698 / Chrome Steel / High Load Capacity</span>
+                        </div>
+                        <button class="btn-consult" onclick="callUs()">
+                            <span class="zh">电话咨询规格</span>
+                            <span class="en">Inquire Specs</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <h3 class="zh">东莞市一峰五金科技有限公司</h3>
+        <h3 class="en">Dongguan Yifeng Hardware Technology Co., Ltd.</h3>
+        <div class="contact-box">
+            <p class="zh">🏢 <strong>公司地址：</strong>广东省东莞市（支持全国发货/来图来样定制）</p>
+            <p class="en">🏢 <strong>Address:</strong> Dongguan, Guangdong, China (Worldwide Shipping / Custom Designs)</p>
+            <p class="zh">📞 <strong>手机专线一：</strong><span>137-5149-5955</span> （微信号同号）</p>
+            <p class="en">📞 <strong>Hotline 1:</strong> <span>+86 137-5149-5955</span> (WeChat)</p>
+            <p class="zh">📞 <strong>手机专线二：</strong><span>158-9993-9422</span></p>
+            <p class="en">📞 <strong>Hotline 2:</strong> <span>+86 158-9993-9422</span></p>
+        </div>
+        <p class="zh">© 2026 东莞市一峰五金科技有限公司 版权所有</p>
+        <p class="en">© 2026 Dongguan Yifeng Hardware Technology Co., Ltd. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JS 逻辑控制 -->
+    <script>
+        // 语言切换功能
+        function toggleLang(lang) {
+            document.body.className = 'lang-' + lang;
+            document.getElementById('btn-zh').classList.remove('active');
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        // 初始化语言
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-lang') || 'zh';
+            toggleLang(savedLang);
+        });
+
+        // 一键强制播放视频
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const video = document.getElementById('topVideo');
+            if (video) {
+                video.muted = true;
+                let playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Video auto-play blocked by browser. Setting click to play...");
+                        document.body.addEventListener('click', () => {
+                            video.play();
+                        }, { once: true });
+                    });
+                }
+            }
+        });
+
+        // 一级导航切换
+        function switchMain(panelId) {
+            var panels = document.getElementsByClassName('main-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active');
+            }
+            var buttons = document.getElementsByClassName('main-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            document.getElementById(panelId).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            var subWrapper = document.getElementById('skate-sub-wrapper');
+            if (panelId === 'skate-panel') {
+                subWrapper.style.display = 'block';
+            } else {
+                subWrapper.style.display = 'none';
+            }
+        }
+
+        // 二级导航
+        function switchSkateSub(subPanelId) {
+            var subPanels = document.getElementsByClassName('skate-sub-panel');
+            for (var i = 0; i < subPanels.length; i++) {
+                subPanels[i].classList.remove('active');
+            }
+            var subButtons = document.getElementsByClassName('sub-btn');
+            for (var i = 0; i < subButtons.length; i++) {
+                subButtons[i].classList.remove('active');
+            }
+            document.getElementById(subPanelId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // 弹窗提示 (带双语检测)
+        function callUs() {
+            const isEn = document.body.classList.contains('lang-en');
+            if (isEn) {
+                alert('Welcome to Yifeng Hardware!\n\nPlease contact our sales director directly:\n📱 +86 13751495955\n📱 +86 15899939422\n\nWe will offer you our best wholesale factory quotation!');
+            } else {
+                alert('一峰五金欢迎您！\n\n可直接拨打负责人电话咨询：\n📱 13751495955\n📱 15899939422\n\n我们会为您提供最优惠的规格报价！');
+            }
+        }
+    </script>
+
+</body>
+</html>
